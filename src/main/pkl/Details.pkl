@@ -1,0 +1,3 @@
+module repro.Details
+
+endpoint: String = "https://example.com"
