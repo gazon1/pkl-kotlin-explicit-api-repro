@@ -48,6 +48,7 @@ val generatePklKotlin by tasks.registering(JavaExec::class) {
         "--output-dir",
         outputDirectory.absolutePath,
         layout.projectDirectory.file("src/main/pkl/AppConfig.pkl").asFile.absolutePath,
+        layout.projectDirectory.file("src/main/pkl/Details.pkl").asFile.absolutePath,
     )
 }
 
