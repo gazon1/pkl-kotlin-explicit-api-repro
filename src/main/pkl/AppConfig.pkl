@@ -1,0 +1,6 @@
+module repro.AppConfig
+
+import "Details.pkl"
+
+name: String = "demo"
+details: Details = Details
