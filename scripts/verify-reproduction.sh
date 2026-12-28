@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-log_file="build/reproduction.log"
-mkdir -p build
+log_file="${TMPDIR:-/tmp}/pkl-kotlin-explicit-api-repro.log"
 
 set +e
 ./gradlew clean compileKotlin --console=plain 2>&1 | tee "$log_file"
