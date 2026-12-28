@@ -16,7 +16,17 @@ Run:
 ./gradlew clean compileKotlin
 ```
 
-The command is expected to **fail** during Kotlin compilation. The failure should report that visibility must be specified in explicit API mode.
+The command is expected to **fail** during Kotlin compilation. With the pinned versions, the compiler reports:
+
+```text
+build/generated/pkl/kotlin/kotlin/repro/AppConfig.kt:5:1
+Visibility must be specified in explicit API mode.
+
+build/generated/pkl/kotlin/kotlin/repro/Details.kt:5:1
+Visibility must be specified in explicit API mode.
+```
+
+Both generated module classes fail the check; the consumer source itself compiles cleanly.
 
 The build first runs the official `org.pkl.codegen.kotlin.Main` entry point from `org.pkl-lang:pkl-codegen-kotlin:0.33.1` to generate Kotlin sources from:
 
@@ -43,5 +53,5 @@ This script expects compilation to fail and checks that the compiler output cont
 | --- | --- |
 | Pkl Kotlin code generator | 0.33.1 |
 | Kotlin Gradle Plugin | 2.2.21 |
-| Gradle | 9.9.4 |
+| Gradle | 9.0.0 |
 | JDK | 21 |
